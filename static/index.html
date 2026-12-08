@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BakBak AI — AI Voice Conversation Studio</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <style>
+  @keyframes emojiScaleFunny {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.24);
+    }
+  }
+
+  @keyframes emojiScaleShocked {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.32);
+    }
+  }
+
+  @keyframes emojiScaleAngry {
+    0%, 100% {
+      transform: scale(1.05);
+    }
+    50% {
+      transform: scale(1.26);
+    }
+  }
+
+  @keyframes emojiScaleNeutral {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.14);
+    }
+  }
+
+  @keyframes emojiScaleReacting {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.28);
+    }
+  }
+
+  /* बाहर के कार्ड/बॉर्डर और रिंग को स्थिर/सादा रखें */
+  #char-1,
+  #char-2,
+  #char-1.speaking,
+  #char-2.speaking,
+  #char-1.listening,
+  #char-2.listening,
+  #char-1.reacting,
+  #char-2.reacting {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  #char-1 .avatar-ring,
+  #char-2 .avatar-ring {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .avatar-face {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transform: scale(1);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  #char-1.listening .avatar-face,
+  #char-2.listening .avatar-face {
+    opacity: 0.65;
+    transform: scale(0.92);
+    animation: none !important;
+  }
+
+  #char-1.speaking.mood-funny .avatar-face,
+  #char-2.speaking.mood-funny .avatar-face {
+    animation: emojiScaleFunny 0.65s ease-in-out infinite;
+  }
+
+  #char-1.speaking.mood-shocked .avatar-face,
+  #char-2.speaking.mood-shocked .avatar-face {
+    animation: emojiScaleShocked 0.45s ease-in-out infinite;
+  }
+
+  #char-1.speaking.mood-angry .avatar-face,
+  #char-2.speaking.mood-angry .avatar-face {
+    animation: emojiScaleAngry 0.35s ease-in-out infinite;
+  }
+
+  #char-1.speaking.mood-neutral .avatar-face,
+  #char-2.speaking.mood-neutral .avatar-face {
+    animation: emojiScaleNeutral 1.1s ease-in-out infinite;
+  }
+
+  #char-1.reacting .avatar-face,
+  #char-2.reacting .avatar-face {
+    opacity: 1;
+    animation: emojiScaleReacting 0.45s ease-in-out infinite;
+  }
+</style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="top-bar">
+      <h1>BakBak AI</h1>
+      <span id="status-badge" class="status-badge">Ready</span>
+    </header>
+
+    <!-- दो कैरेक्टर्स का स्टेज -->
+    <main class="stage">
+      <div class="character-card char-one" id="char-1">
+        <div class="avatar-ring">
+          <div class="avatar-face">🙂</div>
+        </div>
+        <h2 id="char-1-name">Character 1</h2>
+        <p class="mood-tag" id="char-1-mood">Idle</p>
+      </div>
+
+      <div class="character-card char-two" id="char-2">
+        <div class="avatar-ring">
+          <div class="avatar-face">😎</div>
+        </div>
+        <h2 id="char-2-name">Character 2</h2>
+        <p class="mood-tag" id="char-2-mood">Idle</p>
+      </div>
+    </main>
+
+    <!-- कंट्रोल पैनल -->
+    <section class="controls">
+      <input
+        type="text"
+        id="topic-input"
+        placeholder="टॉपिक लिखें (जैसे: exam ka time)..."
+      />
+
+      <select id="language-select">
+        <option value="Hindi" selected>हिंदी (Hindi)</option>
+        <option value="Hinglish">Hinglish</option>
+        <option value="English">English</option>
+      </select>
+
+      <select id="mode-select">
+         <option value="Funny" selected>Funny (Default)</option>
+         <option value="Roast">Roast</option>
+         <option value="Story">Story</option>
+         <option value="Podcast">Podcast</option>
+         <option value="Neutral">Neutral</option>
+      </select>
+      <button id="start-btn" class="btn btn-start">▶ Start</button>
+      <button id="stop-btn" class="btn btn-stop" disabled>■ Stop</button>
+      <button id="talk-btn" class="btn btn-talk">🎙 Talk</button>
+    </section>
+
+    <!-- लाइव स्क्रिप्ट / कैप्शन बॉक्स -->
+    <section class="caption-box">
+      <p id="caption-text">यहाँ बातचीत का टेक्स्ट और स्टेटस दिखेगा...</p>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
